@@ -190,6 +190,10 @@ ping -I oaitun_ue1 -c 10 192.168.70.135
 ![Successful ping through oaitun_ue1](/readMeImages/lab4/successfulPing.png)
 *Evidence 8 — Successful ping through oaitun_ue1 to the External DN*
 
+UE IP : 10.0.0.2/24  
+ Paquets : 10 transmitted, 10 received, 0% packet loss  
+  Average RTT : 171.309 ms (min/avg/max = 148.456/171.309/214.215 ms)   
+
 **Evidence:** Screenshots of CU/DU startup, UE connection, and successful Ping. Record the observed UE IP, transmitted/received packets, packet loss, and average RTT. Do **not** invent values; they vary by machine.
 
 ---
@@ -230,6 +234,11 @@ ping -I oaitun_ue1 -c 30 -i 0.2 192.168.70.135
 ls -lh ~/lab4-f1-complete.pcap
 ```
 
+![tcpdump](/readMeImages/lab4/tcpdump.png)
+*Evidence 9 — result of steps 1 and 2*
+
+
+
 ### Alternative: capture all traffic between CU and DU
 
 If you are unsure of the F1-U UDP port, use this **instead of** the filtered capture above:
@@ -259,29 +268,55 @@ sctp
 f1ap
 ```
 
+![sctp](/readMeImages/lab4/fctpApplied.png)
+*Evidence 10 — sctp filter*
+
+![f1ap](/readMeImages/lab4/f1apApplied.png)
+*Evidence 11 — f1ap filter*
+
 Find and record these messages:
 
-| Message | Typical direction | Meaning |
-|---|---|---|
-| SCTP INIT / INIT_ACK / COOKIE_ECHO / COOKIE_ACK | DU ↔ CU | Establish SCTP association |
-| F1 Setup Request | DU → CU | DU initiates F1 connection and provides served-cell information |
-| F1 Setup Response | CU → DU | CU accepts F1 Setup |
-| GNBDUConfigurationUpdate | DU → CU | DU informs CU of configuration changes |
-| Initial UL RRC Message Transfer (RRC Setup Request) | DU → CU | UE initial RRC request forwarded to CU |
-| DL RRC Message Transfer (RRC Setup) | CU → DU | CU delivers RRC Setup toward UE |
-| UL RRC Message Transfer (RRC Setup Complete) | DU → CU | UE completes RRC procedure; NAS Registration Request can be carried inside |
-| UE Context Setup Request / Response | CU ↔ DU | Establish UE-specific resources/context |
-| DL RRC Message Transfer (RRC Reconfiguration) | CU → DU | CU sends further RRC configuration |
+| Message | Packet No. | Source → Destination | Typical direction | Meaning |
+|---|---|---|---|---|
+| SCTP INIT / INIT_ACK / COOKIE_ECHO / COOKIE_ACK | 1, 2, 3, 4 | 127.0.0.4 ↔ 127.0.0.3 | DU ↔ CU | Establish SCTP association |
+| F1 Setup Request | 5 | 127.0.0.4 → 127.0.0.3 | DU → CU | DU initiates F1 connection and provides served-cell information |
+| F1 Setup Response | 7 | 127.0.0.3 → 127.0.0.4 | CU → DU | CU accepts F1 Setup |
+| GNBDUConfigurationUpdate | 9 (ack: 10) | 127.0.0.4 → 127.0.0.3 (ack: 127.0.0.3 → 127.0.0.4) | DU → CU | DU informs CU of configuration changes |
+| Initial UL RRC Message Transfer (RRC Setup Request) | 16 | 127.0.0.4 → 127.0.0.3 | DU → CU | UE initial RRC request forwarded to CU |
+| DL RRC Message Transfer (RRC Setup) | 17 | 127.0.0.3 → 127.0.0.4 | CU → DU | CU delivers RRC Setup toward UE |
+| UL RRC Message Transfer (RRC Setup Complete) | 18 | 127.0.0.4 → 127.0.0.3 | DU → CU | UE completes RRC procedure; NAS Registration Request can be carried inside |
+| UE Context Setup Request / Response | 33 / 34 | 127.0.0.3 → 127.0.0.4 / 127.0.0.4 → 127.0.0.3 | CU ↔ DU | Establish UE-specific resources/context |
+| DL RRC Message Transfer (RRC Reconfiguration) | 35 | 127.0.0.3 → 127.0.0.4 | CU → DU | CU sends further RRC configuration |
 
 **Observed classroom sequence:** The successful capture contained SCTP association, F1 Setup Request/Response, DU Configuration Update/Acknowledgement, RRC Setup messages, Authentication signaling carried through RRC, UE Context Setup/Modification, and RRC Reconfiguration. The exact packet numbers and timing are **not fixed**.
+
+![F1request](/readMeImages/lab4/F1Request.png)
+*Evidence 12 — F1 request*
+
+![F1response](/readMeImages/lab4/F1Response.png)
+*Evidence 13 — F1 response*
+
+![UEContextSetupRequest](/readMeImages/lab4/UEContextSetupRequest.png)
+*Evidence 14 — UE context Setup Request*
+
 
 **Questions**
 
 1. Which node initiates F1 Setup, and which acknowledges it?
+
+    The node that initiates the F1 Setup is the DU (127.0.0.4) with the F1SetupRequest (packet 5). The node that acknowledges it is the CU (127.0.0.3) with the F1SetupResponse (packet 7).
 2. Explain the difference between SCTP association establishment and F1 Setup.
+
+    The difference between SCTP association and F1 Setup is that the SCTP association (packets 1 to 4) is the transport handshake. The F1 Setup (packets 5 to 7) is the F1AP procedure that runs over it to share the DU’s cell configuration.
 3. How can a NAS Registration Request be transported over F1-C?
+
+    A NAS Registration Request can be carried over F1-C by being embedded in an RRC message (RRC Setup Complete). It is then sent in an F1AP ULRRCMessageTransfer (packet 18).
 4. What is the role of UE Context Setup?
+
+    The role of the UE Context Setup is for the CU to ask the DU to create the UE’s context (bearers, security, resources). It uses the UEContextSetupRequest (packet 33), which is answered by the UEContextSetupResponse (packet 34).
 5. Does F1 Setup alone prove successful UE Registration? Explain.
+
+    No, the F1 Setup does not prove UE Registration. The F1 Setup only connects the DU to the CU. The registration happens later in the UE-associated messages (packets 16 to 29).
 
 **Evidence:** Screenshot with F1 Setup Request/Response and screenshot with at least three UE-associated F1AP messages. Include packet numbers and source/destination addresses.
 
@@ -301,12 +336,21 @@ If necessary, first check:
 udp.port == 2152
 ```
 
+![GTP-U traffic on UDP port 2152](/readMeImages/lab4/gtpAndUdp2152.png)
+*Evidence 15 — Display filter `gtp && udp.port == 2152`: 166 GTP-U packets (86 UL + 80 DL)*
+
 Directional display filters (based on the observed classroom CU/DU IP pair):
 
 ```text
 gtp && ip.src == 127.0.0.4 && ip.dst == 127.0.0.3
 gtp && ip.src == 127.0.0.3 && ip.dst == 127.0.0.4
 ```
+
+![Uplink F1-U packets, DU to CU](/readMeImages/lab4/4to3.png)
+*Evidence 16 — Uplink F1-U (DU → CU, 127.0.0.4 → 127.0.0.3): 86 T-PDUs*
+
+![Downlink F1-U packets, CU to DU](/readMeImages/lab4/3to4.png)
+*Evidence 17 — Downlink F1-U (CU → DU, 127.0.0.3 → 127.0.0.4): 80 T-PDUs*
 
 In the captured GTP-U packet details, inspect:
 
@@ -330,13 +374,29 @@ Both **F1-U** and **N3** can use GTP-U. Do **not** classify traffic as F1-U sole
 
 Identify the interface using the actual source/destination endpoints and configuration.
 
+
 **Questions**
 
 1. Which transport protocol carries F1-U?
+
+    The transport protocol that carries F1-U is UDP on port 2152 (Src and Dst 2152), with GTP-U encapsulation.
 2. What does a GTP-U **TEID** identify?
+
+    A GTP-U TEID identifies the tunnel endpoint for a bearer. This lets the receiver know which UE session a packet belongs to. Packet 40 has the TEID "0xe1a67a88".
 3. Which direction is `127.0.0.4 → 127.0.0.3` in this setup?
+
+    The direction 127.0.0.4 → 127.0.0.3 is uplink. The DU (127.0.0.4) sends UE data to the CU (127.0.0.3).
 4. How would you distinguish F1-U from N3 in a packet capture?
+
+    To distinguish F1-U from N3, we need to check the outer IP addresses. Both use the same protocol (GTP-U), but the endpoints are different. F1-U runs between the DU and the CU, while N3 runs between the CU and the UPF.
 5. Why do F1-C and F1-U use different transport protocols?
+
+    F1-C and F1-U use different transport protocols because they have different needs. F1-C carries signaling that needs to arrive reliably and in order, so it uses SCTP. F1-U carries user data, where a late retransmission is worse than a lost packet, so it uses UDP with GTP-U.
+
+![packet 40 with TEID](/readMeImages/lab4/packet40.png)
+*Evidence 18 — (packet 40): 127.0.0.4 → 127.0.0.3, TEID 0xe1a67a88*
+
+**Packet counts:** UL (DU → CU) = 86 T-PDUs, DL (CU → DU) = 80 T-PDUs, total 166 on UDP 2152.
 
 **Evidence:** Screenshot of at least one GTP-U T-PDU, with outer IP addresses, UDP ports, message type, and TEID visible. Record the observed UL and DL packet counts (if both directions are present). Do not assume equal counts.
 
@@ -348,15 +408,17 @@ Complete the table:
 
 | Feature | Lab 3: Monolithic gNB | Lab 4: CU/DU Split |
 |---|---|---|
-| Number of RAN processes | | |
-| Location of RRC/PDCP | | |
-| Location of RLC/MAC/PHY | | |
-| F1-C interface present? | | |
-| F1-U interface present? | | |
-| UE connected to the same 5GC? | | |
-| End-to-end Ping works? | | |
+| Number of RAN processes | 1 (nr-softmodem) | 2 (nr-softmodem for CU, nr-softmodem for DU) |
+| Location of RRC/PDCP | In the gNB process | CU |
+| Location of RLC/MAC/PHY | In the gNB process | DU |
+| F1-C interface present? | No | Yes |
+| F1-U interface present? | No | Yes |
+| UE connected to the same 5GC? | Yes | Yes |
+| End-to-end Ping works? | Yes | Yes |
 
 Explain in **3–5 sentences** why splitting a gNB changes the internal RAN interfaces but does not change the UE's need for synchronization, registration and a PDU session.
+
+The internal RAN interfaces change when a gNB is split into CU and DU. RRC and PDCP are moved to CU while RLC, MAC and PHY are moved to DU. This change means that CU and DU communicate over the F1 interface. F1-C is used for control messages while F1-U is used for user data messages. However, there is no change in required radio procedures for the UE.
 
 ---
 
