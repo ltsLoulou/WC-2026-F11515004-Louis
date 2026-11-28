@@ -8,7 +8,7 @@
 
 ## :notebook_with_decorative_cover: Assignment
 
-- **LAB1: Analyzing UE–gNB Connectivity in an OAI 5G SA Network **
+- **LAB1: Analyzing UE–gNB Connectivity in an OAI 5G SA Network**
     - Assignment Information: [Lab1](https://hackmd.io/A4w9WqU8R4mYgvaWxj6J1A?view)
     - **Deadline : 12:00, Sep. 28**
     - Goal:
@@ -17,7 +17,7 @@ In this lab, you will use Wireshark to analyze how a UE establishes an RRC conne
     -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSeY8uVnBUwJ6l6CwQ6arx3JHthTJupHBeA2WwyD-EUIYqHHrg/viewform?usp=publish-editor) (DL: 23:59, Sep. 30)
       
 
-- **LAB2 : gNB TDD Traffic Analysis
+- **LAB2 : gNB TDD Traffic Analysis**
     -  Assignment Information: [Lab2](https://hackmd.io/@Z4OmT2gcTXeLxBPXrn-2SQ/BJkbO0juze)
     -  **Deadline : 12:00, Nov. 8**
     - Goal:
@@ -25,14 +25,20 @@ In this lab,you will compare three 5-second UDP iperf3 tests. You will learn how
     - - delivery: [Lab2](Lab2.md)
     -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLScz-Kt_9ArkXOl8sG99549xqGK7W7vAqoY4lbbc3ph03zvFaw/viewform?usp=publish-editor) (DL: 23:59, Oct.7)
 
-- **LAB3 : Deploying a 5G Standalone Network Using OpenAirInterface
+- **LAB3 : Deploying a 5G Standalone Network Using OpenAirInterface**
     -  Assignment Information: [Lab3](https://hackmd.io/_13mS4lLSY-pVwvtiHfPMw?view)
      - - delivery: [Lab3](Lab3.md)
     -  **Deadline : 12:00, Nov. 16**
     -  [ ] Peer review : [Vote the Top3](https://forms.gle/Mvza68DFBzPcZXfW6) (DL: 23:59, Nov.16)
 
-- **LAB4 — 5G CU/DU Split Deployment and F1-C/F1-U Analysis
+- **LAB4 — 5G CU/DU Split Deployment and F1-C/F1-U Analysis**
     -  Assignment Information: [Lab4](https://hackmd.io/uMmEMQrUSvay4aWaGphB7g?view)
      - - delivery: [Lab4](Lab4.md)
     -  **Deadline : 12:00, Nov. 23**
     -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSeU5-_y7QUD2rFBU-K60wNgAoNFOLayq3fhBavxBv1ez03feQ/viewform?usp=send_form) (DL: 23:59, Nov.23)
+
+- **LAB5 — From Initial Access to RRC Connection Setup (Student Guide)**
+    -  Assignment Information: [Lab5](https://github.com/zongyi0311/WC-course-2026/blob/main/Lab5/Lab5.md)
+     - - delivery: [Lab5](Lab5.md)
+    -  **Deadline : 12:00, Dec. 01**
+    -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSfpKvx7YearQIE6tBgbepTxCc5qGPC8sktOcpu58qNb8HB_iA/viewform?usp=publish-editor) (DL: 23:59, Dec.8)

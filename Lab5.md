@@ -100,7 +100,7 @@ Find one `MIB` packet and one `SIB1` packet. Record the frame number of each and
 ![SIB1 packet, frame 1](/readMeImages/lab5/S1B1Packet1.png)
 *Evidence 3 — SIB1, frame 1 (133 bytes, BCCH-DL-SCH-Message)*
 
-MIB and SIB1 are repeatedly broadcast system-information messages. The UE must obtain the common configuration before it can continue the access procedure. Briefly explain the purpose of MIB and SIB1 for UE access.
+MIB and SIB1 (MIB = frame 2, SIB1 = frame 1) are repeatedly broadcast system-information messages. The UE must obtain the common configuration before it can continue the access procedure. Briefly explain the purpose of MIB and SIB1 for UE access.
 
     MIB gives basic cell timing and SIB1 scheduling. SIB1 gives the common cell settings, including PLMN, access and PRACH resources, needed before Random Access.
     
@@ -304,6 +304,10 @@ Determine and draw the correct order and direction of the messages yourself. Add
 | Correct direction for every message arrow | 5 |
 | Reasonable brief purpose for every major stage | 3 |
 | **Task 3 subtotal** | **25** |
+
+![Access MSC Diagram](/readMeImages/lab5/WirelessLab5AccessMSCDiagram.png)
+*Evidence 11 — Access MSC Diagram*
+
 
 | Item | Points |
 |---|---:|
