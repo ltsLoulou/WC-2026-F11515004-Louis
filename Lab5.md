@@ -246,15 +246,22 @@ RLC-NR → PDCP-NR → NR Radio Resource Control (RRC) protocol
 Expand `message: c1` further and confirm that it contains `rrcSetupComplete`. Record:
 
 ```text
-Frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
+Frame number = 498
+Context RNTI = 61982
+rrc-TransactionIdentifier = 1
 ```
+
+![RRCSetupComplete, Msg5 in frame 498](/readMeImages/lab5/RRCSetupComplete.png)
+*Evidence 9 — Wireshark: RRC Setup Complete in frame 498 RNTI 61982, rrc-TransactionIdentifier 1*
 
 Below the screenshot, briefly answer:
 
 1. Does the `Context RNTI` still match the `Temporary C-RNTI` in the RAR?
+
+    Yes. Both are 61982 (0xF21E). The UE keeps using the temporary identity until the contention is resolved.
 2. Does the `rrc-TransactionIdentifier` match the `RRCSetup` in Step 2? What is the purpose of this comparison?
+
+    Yes. Both are 1. The UE echoes the transaction ID from RRCSetup, so the gNB can link its reply to that exact request.
 
 #### Step 4: Confirm the Final Random Access and RRC Connection Result — 8 points
 
@@ -268,17 +275,22 @@ grep -nE '4-Step RA procedure succeeded|Received NR_RRCSetup|RRCSetupComplete|St
 From the output, record:
 
 ```text
-4-Step RA procedure succeeded: line ______
-Received NR_RRCSetup: line ______
-State = NR_RRC_CONNECTED: line ______
-Generating RRCSetupComplete: line ______
+4-Step RA procedure succeeded: line 87
+Received NR_RRCSetup: line 88
+State = NR_RRC_CONNECTED: line 90
+Generating RRCSetupComplete: line 93
 ```
+![RRC connection result in the UE log](/readMeImages/lab5/RRCConnectionResult.png)
+*Evidence 10 — RRC connection result in the UE log*
 
 Submit a screenshot of this log output and briefly answer:
 
 1. In log order, what are the three events from successful Random Access to generating `RRCSetupComplete`?
+
+    Random Access succeeds (line 87), then the UE receives RRCSetup (line 88), enters RRC_CONNECTED (line 90), and generates RRCSetupComplete (line 93).
 2. What do `4-Step RA procedure succeeded` and `State = NR_RRC_CONNECTED` each prove?
 
+    4-Step RA procedure succeeded proves that contention resolution worked, so the UE keeps its temporary identity and the gNB accepts it. State = NR_RRC_CONNECTED proves that the UE's RRC connection is established. It does not prove NAS registration.
 ### Task 3: Draw an Initial Access MSC Diagram — 25 points
 
 Using the log and Wireshark evidence found in Tasks 1 and 2, draw your own Message Sequence Chart (MSC). It must include two vertical lifelines, `UE` and `gNB`, and the following six messages: MIB/SIB1, Msg1, Msg2, Msg3, Msg4, and `RRCSetupComplete`.
