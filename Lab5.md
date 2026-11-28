@@ -75,7 +75,14 @@ Run the following command on `Lab5-ue.log`:
 grep -nE 'Starting cell search|Initial sync successful' lab5-artifacts/Lab5-ue.log
 ```
 
+
+![Cell search and initial sync in the UE log](/readMeImages/lab5/FindCellSearchAndSync.png)
+*Evidence 1 — UE log: cell search started (line 56) and initial sync successful, PCI 0 (line 63)*
+
 Record whether UE synchronization succeeded and the PCI value. Explain: after completing initial synchronization, what is the UE able to do?
+
+  Yes, synchronization succeeded with PCI 0. the UE knows the cell's timing and frequency, so it can decode the PBCH to read the MIB and SIB1 before starting Random Access.
+
 
 #### Step 2: Find MIB and SIB1 — 8 points
 
@@ -87,8 +94,17 @@ nr-rrc
 
 Find one `MIB` packet and one `SIB1` packet. Record the frame number of each and provide screenshots.
 
+![MIB packet, frame 2](/readMeImages/lab5/MIBPacket2.png)
+*Evidence 2 — MIB, frame 2 (38 bytes, BCCH-BCH-Message)*
+
+![SIB1 packet, frame 1](/readMeImages/lab5/S1B1Packet1.png)
+*Evidence 3 — SIB1, frame 1 (133 bytes, BCCH-DL-SCH-Message)*
+
 MIB and SIB1 are repeatedly broadcast system-information messages. The UE must obtain the common configuration before it can continue the access procedure. Briefly explain the purpose of MIB and SIB1 for UE access.
 
+    MIB gives basic cell timing and SIB1 scheduling. SIB1 gives the common cell settings, including PLMN, access and PRACH resources, needed before Random Access.
+    
+  
 #### Step 3: Find Msg1 PRACH — 8 points
 
 Run the following command on the UE log:
@@ -100,9 +116,13 @@ grep -nE 'PRACH' lab5-artifacts/Lab5-ue.log
 Record the Msg1 log line number. From the line that shows the actual PRACH transmission, find:
 
 ```text
-frame.slot = ______
-preambleIndex = ______
+frame.slot = 553.19
+preambleIndex = 16
 ```
+
+
+![PRACH lines in the UE log](/readMeImages/lab5/grepnEPRACH.png)
+*Evidence 4 — UE log: PRACH scheduled at frame.slot 553.19, preambleIndex = 16 (line 81)*
 
 Next, return to Wireshark. Clear the display filter, press `Cmd/Ctrl + F`, choose **Packet details** as the search scope, and search for:
 
@@ -113,25 +133,37 @@ RACH Preamble chosen
 After locating the PRACH event recorded by the gNB tracer, record:
 
 ```text
-RAPID = ______
+RAPID = 16
 ```
 
 This packet is displayed as `MAC-LTE RACH Preamble chosen`; it is the OAI tracer MAC-event format.
 
+
+![RACH preamble chosen in Wireshark](/readMeImages/lab5/PacketDetailsRAPID.png)
+*Evidence 5 — Wireshark: MAC-LTE RACH Preamble chosen for UE 0, RAPID=16, frame 489*
+
 Submit one UE-log screenshot and one Wireshark screenshot. Briefly answer:
 
 1. Which Random Access message is this PRACH transmission?
+
+    This PRACH transmission is Msg1, which is the PRACH preamble that the UE sends to start the four-step Random Access procedure.
 2. At which `frame.slot` and with which `preambleIndex` does the UE log show transmission?
+
+    The UE log shows transmission at frame.slot 553.19 with preambleIndex = 16 (log line 81).
 3. Does the Wireshark `RAPID` match the UE-log `preambleIndex`? What does this show?
+
+    Yes, the Wireshark RAPID matches the UE-log preambleIndex because both are 16. This shows that the gNB tracer and the UE log describe the same preamble, so both sides agree on this Random Access attempt.
 
 #### Step 4: Find Msg2 RAR in Wireshark — 11 points
 
 Return to Wireshark and clear the display filter. Press `Cmd/Ctrl + F`, choose **Packet details** as the search scope, and search for `RAR` or `Random Access Response`. After locating the packet, record its frame number and find the following values in `MAC-NR RAR`:
 
 ```text
-RAPID = ______
-Temporary C-RNTI = ______
+RAPID = 16
+Temporary C-RNTI = 61982
 ```
+![RAR, Msg2 in frame 490](/readMeImages/lab5/RAR.png)
+*Evidence 6 — Wireshark: MAC-NR RAR in frame 490 RAPID=16, Temp C-RNTI=61982*
 
 ### Task 2: Complete Random Access and RRC Connection Setup — 40 points
 
@@ -148,14 +180,21 @@ nr-rrc.rrcSetupRequest_element
 Expand `UL-CCCH-Message → rrcSetupRequest` and find:
 
 ```text
-Frame number = ______
-Context RNTI = ______
+Frame number = 491
+Context RNTI = 61982
 ```
+
+![RRCSetupRequest](/readMeImages/lab5/RRCSetupRequest.png)
+*Evidence 7 — Wireshark: RRC Setup Request*
 
 Briefly answer:
 
 1. Does the `Context RNTI` match the `Temporary C-RNTI` in the Task 1 / Step 4 RAR? What does this show?
+    
+    Yes, the Context RNTI matches the Temporary C-RNTI in the RAR. Frame 491 uses Context RNTI 61982, which is the Temp C-RNTI assigned in the RAR (frame 490). This shows that the UE uses this temporary identity for Msg3 so the gNB can link the RRCSetupRequest to the RAR.
 2. Can you claim that the RRC connection has been established after seeing only `RRCSetupRequest`? Why or why not?
+
+    No, we cannot claim that the RRC connection is established after seeing only RRCSetupRequest. RRCSetupRequest is Msg3, which is just a request from the UE. The connection is only established when the gNB sends RRCSetup (Msg4) and the UE replies with RRCSetupComplete.
 
 #### Step 2: Find RRCSetup — 10 points
 
@@ -168,17 +207,26 @@ nr-rrc.rrcSetup_element
 Expand `DL-CCCH-Message → rrcSetup` and find:
 
 ```text
-Frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
+Frame number = 492
+Context RNTI = 61982
+rrc-TransactionIdentifier = 1
 ```
 
 Check whether `Contention Resolution` also appears in the packet.
 
+    Yes, Contention Resolution appears in the same packet: the MAC subheader reads DL-SCH (Contention Resolution).
+
+![RRCSetup, Msg4 in frame 492](/readMeImages/lab5/RRCSetup.png)
+*Evidence 8 — Wireshark: RRC Setup in frame 492, Context RNTI 61982, rrc-TransactionIdentifier 1*
+
 Below the screenshot, briefly answer:
 
 1. Which message is this in four-step Random Access?
+
+    Msg4, the RRCSetup sent by the gNB to the UE.
 2. What does it mean that `Contention Resolution` and `RRCSetup` appear in the same downlink message?
+
+    It means that the gNB echoes the UE's identity from Msg3 in the Contention Resolution MAC element. The UE checks that echo to confirm that it won the contention, and then it accepts the RRCSetup in the same PDU.
 
 #### Step 3: Find RRCSetupComplete — 12 points
 
