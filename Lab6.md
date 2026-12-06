@@ -263,9 +263,9 @@ MAC-NR BCCH PDU
 Submit one screenshot for MIB and one for SIB1, then record:
 
 ```text
-MIB frame number = 1
+MIB frame number = 18 (packet 1)
 MIB transport channel = BCH
-SIB1 frame number = 2
+SIB1 frame number = 18 (packet 2)
 SIB1 transport channel = DL-SCH
 SIB1 trackingAreaCode = 40960
 ```
@@ -371,9 +371,9 @@ grep -nE 'PRACH' \
 The UE may transmit PRACH more than once if the first access attempt is not completed. Record the `frame.slot` and `preambleIndex` of each actual transmission in the log, then identify the final transmission that matches the gNB tracer and RAR:
 
 ```text
-Number of PRACH transmissions in UE log = ______
-Successful-chain PRACH frame.slot = ______
-Successful-chain preambleIndex = ______
+Number of PRACH transmissions in UE log = 1
+Successful-chain PRACH frame.slot = 822.4
+Successful-chain preambleIndex = 39
 ```
 
 In Wireshark, clear the display filter. Press `Cmd + F` or `Ctrl + F`, select `Packet details` and `String`, and search for:
@@ -385,15 +385,27 @@ RACH Preamble chosen
 Record:
 
 ```text
-PRACH tracer frame number = ______
-RAPID = ______
-RACH Attempt Number = ______
+PRACH tracer frame number = 822 (packet 907)
+RAPID = 39
+RACH Attempt Number = 0
 ```
+
+![PRACH](/readMeImages/lab6/Msg1PRACH.png)
+*Evidence 6 — Msg1 PRACH in logs*
+
+
+![PRACHwireshark](/readMeImages/lab6/Msg1PRACHWireshark.png)
+*Evidence 7 —   Msg1 PRACH in wireshark*
+
 
 Submit one UE log screenshot and one Wireshark screenshot, then briefly answer:
 
 1. Which `preambleIndex` in the UE log matches the `RAPID` in the gNB tracer? What does this comparison indicate?
+
+    preambleIndex = 39 matches RAPID = 39, so the gNB detected the preamble the UE sent.
 2. If the UE log contains multiple PRACH transmissions but the gNB tracer shows only one RAPID, can you conclude that the other PRACH transmissions were never sent? Why or why not?
+
+    If the UE log contains multiple PRACH transmissions but the gNB tracer shows only one RAPID, we cannot conclude that the others were never sent. The tracer only shows what the gNB recorded, and other PRACH transmissions may have been lost or undetected. Only the UE log proves what was sent.
 
 Scoring: two screenshots, 4 points; six correct fields, 3 points; two reasonable explanations, 3 points.
 
@@ -408,17 +420,24 @@ MAC-NR RAR
 If it is not found, search for `RAPID` and select the packet decoded as `MAC-NR RAR`. Expand the RAR and record:
 
 ```text
-RAR frame number = ______
-RA-RNTI = ______
-RAPID = ______
-Timing Advance = ______
-Temporary C-RNTI = ______
+RAR frame number = 823 (packet 908)
+RA-RNTI = 57
+RAPID = 39
+Timing Advance = 2
+Temporary C-RNTI = 0x8f5b
 ```
 
 Submit one screenshot with the RAR fields expanded, then briefly answer:
 
+![MAC-NR](/readMeImages/lab6/Msg1RARWireshark.png)
+*Evidence 8 —   MAC-NR RAR in wireshark*
+
 1. Does the RAR `RAPID` match the `preambleIndex` from the successful chain in Step 1? What does this indicate?
+
+    The RAR RAPID match the preambleIndex of the successful chain, so the RAR answers that exact preamble.
 2. What is the purpose of the `Temporary C-RNTI` assigned by the gNB in the RAR? In which later RRC message should the same RNTI appear again?
+
+    The purpose of the Temporary C-RNTI is to identifies the UE for Msg3 and Msg4. The same RNTI must appear again as the context RNTI of RRCSetupRequest and the later messages.
 
 Scoring: RAR screenshot, 3 points; five correct fields, 4 points; two reasonable explanations, 3 points.
 
