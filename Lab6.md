@@ -225,9 +225,12 @@ Submit the screenshot and briefly answer:
 *Evidence 1 —  The LEO channel and synchronization evidence*
 
 1. What do `propagation delay` and the first `Downlink delay` represent? Why might their values not be exactly the same?
+
+    The propagation delay (20 ms) is the nominal delay configured in the simulator. The first Downlink delay (18.885 ms) is computed from the satellite's actual position at that moment, so the two differ.
 2. Which line proves that the UE successfully found and synchronized with the cell?
 
-Line 101 prove the UE sucessfully found and 
+    [PHY] Initial sync successful, PCI: 0 (line 101).
+ 
 
 Scoring: complete log screenshot, 3 points; five correct values, 5 points; two reasonable explanations, 7 points.
 
@@ -260,17 +263,29 @@ MAC-NR BCCH PDU
 Submit one screenshot for MIB and one for SIB1, then record:
 
 ```text
-MIB frame number = ______
-MIB transport channel = ______
-SIB1 frame number = ______
-SIB1 transport channel = ______
-SIB1 trackingAreaCode = ______
+MIB frame number = 1
+MIB transport channel = BCH
+SIB1 frame number = 2
+SIB1 transport channel = DL-SCH
+SIB1 trackingAreaCode = 40960
 ```
 
 Briefly answer below the screenshots:
 
+
+![MIB](/readMeImages/lab6/MIB.png)
+*Evidence 2 —  MIB packet evidence*
+
+
+![SIB1](/readMeImages/lab6/SIB1.png)
+*Evidence 3 —  SIB1 packet evidence*
+
 1. Why do MIB and SIB1 appear repeatedly in the PCAP instead of only once?
+
+    They are broadcast periodically so any UE can acquire them at any time.
 2. Even in an NTN experiment, why must the UE obtain MIB and SIB1 before continuing the access procedure?
+
+    The UE needs the cell configuration (PRACH, PLMN, TAC) before it can send a preamble.
 
 Scoring: two correctly expanded screenshots, 3 points; five correct fields, 2 points; two reasonable explanations, 3 points.
 
@@ -302,14 +317,17 @@ MAC-NR BCCH PDU
 
 Your screenshot must show the SIB19 hierarchy and the main fields under `ntn-Config-r17`. Record:
 
+![SIB19](/readMeImages/lab6/SIB19.png)
+*Evidence 4 —  SIB19 packet evidence*
+
 ```text
-SIB19 frame number = ______
-Transport channel = ______
-ntn-UlSyncValidityDuration-r17 = ______
-cellSpecificKoffset-r17 = ______
-ta-Common-r17 = ______
-ta-CommonDrift-r17 = ______
-ephemerisInfo-r17 type = ______
+SIB19 frame number = 720
+Transport channel = DL-SCH
+ntn-UlSyncValidityDuration-r17 = s5 (0)
+cellSpecificKoffset-r17 = 40
+ta-Common-r17 = 4633409
+ta-CommonDrift-r17 = -230429
+ephemerisInfo-r17 type = positionVelocity-17
 ```
 
 Next, confirm from the UE log that the UE received SIB19 and calculated NTN compensation:
@@ -322,11 +340,20 @@ grep -n -m1 'timing_advance_ntn:' \
   lab6-artifacts/Lab6-NTN-ue.log | fold -w 110
 ```
 
+![FoundSIB19timingAdvance](/readMeImages/lab6/FoundSIB19timingAdvance.png)
+*Evidence 5 —  Found SIB19 and timing advance logs*
+
 Submit one Wireshark screenshot and one UE log screenshot, then briefly answer:
 
 1. Compared with MIB and SIB1, what additional type of information does SIB19 provide?
+
+    It adds NTN parameters: ta-Common, ta-CommonDrift, cellSpecificKoffset, and the satellite ephemeris (position and velocity).
 2. Why does an NTN UE need timing/drift and satellite position/velocity information?
+
+    It need timing, drift, position and velocity informations so the UE can compensate the very large, time-varying delay and Doppler of a LEO link.
 3. Does Wireshark's `cellSpecificKoffset-r17` correspond to `k_offset` in the UE log? What does this comparison prove?
+
+    Yes, cellSpecificKoffset-r17 = 40 matches k_offset = 40 ms in the UE log. This proves the UE applies the value broadcast in SIB19.
 
 Scoring: SIB19 Wireshark screenshot, 2 points; UE log screenshot, 2 points; seven correct fields, 4 points; three reasonable explanations, 4 points.
 
