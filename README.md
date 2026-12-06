@@ -37,8 +37,14 @@ In this lab,you will compare three 5-second UDP iperf3 tests. You will learn how
     -  **Deadline : 12:00, Nov. 23**
     -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSeU5-_y7QUD2rFBU-K60wNgAoNFOLayq3fhBavxBv1ez03feQ/viewform?usp=send_form) (DL: 23:59, Nov.23)
 
-- **LAB5 — From Initial Access to RRC Connection Setup (Student Guide)**
+- **LAB5 — From Initial Access to RRC Connection Setup**
     -  Assignment Information: [Lab5](https://github.com/zongyi0311/WC-course-2026/blob/main/Lab5/Lab5.md)
      - - delivery: [Lab5](Lab5.md)
     -  **Deadline : 12:00, Dec. 01**
     -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSfpKvx7YearQIE6tBgbepTxCc5qGPC8sktOcpu58qNb8HB_iA/viewform?usp=publish-editor) (DL: 23:59, Dec.8)
+
+- **LAB6 — NTN Initial Access and RRC Connection Setup**
+    -  Assignment Information: [Lab6](https://github.com/zongyi0311/WC-course-2026/blob/main/Lab6/Lab6.md)
+     - - delivery: [Lab6](Lab6.md)
+    -  **Deadline : 12:00, Dec. 07**
+    -  [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSfpKvx7YearQIE6tBgbepTxCc5qGPC8sktOcpu58qNb8HB_iA/viewform?usp=publish-editor) (DL: 23:59, Dec.14)
