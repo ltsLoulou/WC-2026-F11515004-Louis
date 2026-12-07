@@ -464,16 +464,23 @@ MAC-NR UL-SCH
 Submit one screenshot with `RRCSetupRequest` expanded and record:
 
 ```text
-RRCSetupRequest frame number = ______
-Context RNTI = ______
-ue-Identity type = ______
-establishmentCause = ______
+RRCSetupRequest frame number = 827 (packet 915)
+Context RNTI = 0x8f5b
+ue-Identity type = randomValue (1)
+establishmentCause = mo-Signalling (3)
 ```
 
 Briefly answer below the screenshot:
 
+![Msg3RRCSetupRequest](/readMeImages/lab6/Msg3RRCSetupRequest.png)
+*Evidence 9 —   Msg 3 RRCSetupRequest in wireshark*
+
 1. Does the `Context RNTI` match the RAR `Temporary C-RNTI` from Task 3, Step 2? What does this comparison indicate?
+
+    The Context RNTI match the RAR from the Temporary C-RNTI. Msg3 was sent on the grant given in the RAR.
 2. Can the RRC connection be considered complete when only `RRCSetupRequest` has been observed? Why or why not?
+
+    The RRC connection cannot be considered complete when only the `RRCSetupRequest` has been observed. It is only a request. RRCSetup and RRCSetupComplete are still needed.
 
 Scoring: screenshot, 2 points; four correct fields, 1 point; two reasonable explanations, 2 points.
 
@@ -499,17 +506,24 @@ MAC-NR DL-SCH
 Your screenshot must show `Contention Resolution`, `Context RNTI`, `rrc-TransactionIdentifier`, and `srb-ToAddModList`. Record:
 
 ```text
-RRCSetup frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
+RRCSetup frame number = 828 (packet 916)
+Context RNTI = 0x8f5b
+rrc-TransactionIdentifier = 1
 Contention Resolution present = Yes / No
-SRB identity = ______
+SRB identity = 1
 ```
 
 Briefly answer below the screenshot:
 
+![Msg4RRCSetup](/readMeImages/lab6/Msg4RRCSetup.png)
+*Evidence 10 —   Msg4 RRCSetup in wireshark*
+
 1. Is this message sent from the UE to the gNB or from the gNB to the UE? What role does it play in the four-step Random Access/RRC Setup procedure?
+
+    This message is sent from the gNB to the UE (downlink). It is Msg4 of the four-step procedure: it answers the RRCSetupRequest (Msg3) and completes the contention resolution, so the UE knows it was the one the gNB selected.
 2. `Contention Resolution` and `RRCSetup` appear in the same downlink message, which also contains SRB1 and `masterCellGroup`. What is the gNB completing or configuring here?
+
+    The gNB completes the contention resolution, which confirms the UE's identity and makes the Temporary C-RNTI valid for this UE. At the same time it configures SRB1 and the masterCellGroup, which gives the UE the dedicated signaling bearer and cell group configuration it needs to send RRCSetupComplete.
 
 Scoring: screenshot, 2 points; five correct fields, 1 point; two reasonable explanations, 3 points.
 
@@ -536,16 +550,25 @@ MAC-NR UL-SCH
 Your screenshot must show `UL-SCH`, `Context RNTI`, the PDCP uplink/SRB1 context, `rrcSetupComplete`, and the transaction ID. Record:
 
 ```text
-RRCSetupComplete frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
-selectedPLMN-Identity = ______
+RRCSetupComplete frame number = 844 (packet 937)
+Context RNTI = 0x8f5b
+rrc-TransactionIdentifier = 1
+selectedPLMN-Identity = 1
 ```
 
 Briefly answer below the screenshot:
 
+
+![FindRRCSetupComplete](/readMeImages/lab6/FindRRCSetupComplete.png)
+*Evidence 11 —  RRCSetupComplete in wireshark*
+
+
 1. Do this packet's RNTI and transaction ID match the earlier RAR and RRCSetup? What does this prove?
+
+    Yes. The RNTI (0x8f5b) is the same as the RAR Temporary C-RNTI, and the transaction ID (1) is the same as in RRCSetup. This proves that all the messages belong to one UE and one procedure, from the preamble to the completion.
 2. Which procedure is completed by `RRCSetupComplete`? Even if it carries a `dedicatedNAS-Message`, can you conclude that 5GC Registration is complete?
+
+    RRCSetupComplete completes the RRC Connection Setup procedure. Even though it carries a dedicatedNAS-Message, we cannot conclude that 5GC Registration is complete. That request still has to be processed by the AMF, and none of this is shown by this message.
 
 Scoring: screenshot, 2 points; four correct fields, 1 point; two reasonable explanations, 2 points.
 
@@ -562,16 +585,23 @@ lab6-artifacts/Lab6-NTN-ue.log
 Submit one UE log screenshot containing all four lines and record their line numbers:
 
 ```text
-4-Step RA procedure succeeded = line ______
-Received NR_RRCSetup = line ______
-State = NR_RRC_CONNECTED = line ______
-Generating RRCSetupComplete = line ______
+4-Step RA procedure succeeded = line 124
+Received NR_RRCSetup = line 125
+State = NR_RRC_CONNECTED = line 127
+Generating RRCSetupComplete = line 130
 ```
 
 Briefly answer below the screenshot:
 
+![Confirm the RRC state](/readMeImages/lab6/ConfirmTheRRCState.png)
+*Evidence 12 —  Confirm the RRC state in logs*
+
 1. Why is `4-Step RA procedure succeeded` alone insufficient to prove that RRC Connection Setup is complete?
+    
+    Alone the `4-Step RA procedure succeeded` is not sufficent to proves that the MAC-layer random access and contention resolution succeeded because the RRC connection setup also needs RRCSetup to be received and RRCSetupComplete to be sent, so the RA success alone is not enough.
 2. What does `State = NR_RRC_CONNECTED` prove? Does it also prove that 5GC Registration and PDU Session establishment are complete?
+
+    Alone the `State = NR_RRC_CONNECTED` proves that the UE's RRC layer is in the connected state. It does not prove that 5GC Registration or PDU Session establishment are complete, because those are NAS procedures handled by the AMF/SMF, after the RRC connection.
 
 Scoring: screenshot, 1 point; four correct line numbers, 1 point; two reasonable explanations, 2 points.
 
