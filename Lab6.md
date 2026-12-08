@@ -509,7 +509,7 @@ Your screenshot must show `Contention Resolution`, `Context RNTI`, `rrc-Transact
 RRCSetup frame number = 828 (packet 916)
 Context RNTI = 0x8f5b
 rrc-TransactionIdentifier = 1
-Contention Resolution present = Yes / No
+Contention Resolution present = Yes
 SRB identity = 1
 ```
 
@@ -627,6 +627,9 @@ Label every message with the evidence you recorded for it: a UE log line number 
 
 Scoring: correct order, 4 points; correct arrow directions and UE/gNB roles, 3 points; evidence labelled on every message, 3 points.
 
+![NTN Initial Access MSC](/readMeImages/lab6/NTNInitialAccessMSC.png)
+*Evidence 13 —  NTN initial access message sequence chart*
+
 ### Step 2: Compare against the terrestrial procedure — 10 points
 
 The chart below is the terrestrial initial access procedure you analyzed in Lab 5, on the band 78 rfsim setup used there. Use it as the reference for this step, together with your own Lab 5 work.
@@ -649,12 +652,12 @@ Place your Lab 6 chart next to this one and complete the table below. For every 
 
 | Item | Lab 5 (terrestrial) | Lab 6 (NTN LEO) | Same or different | Your Lab 6 evidence |
 |---|---|---|---|---|
-| Message sequence and message names | | | | |
-| System information the UE must read | | | | |
-| Timing relationship between Msg2 and Msg3 | | | | |
-| Number of Msg1 transmissions | | | | |
-| Source of the timing advance | | | | |
-| Final RRC state | | | | |
+| Message sequence and message names | Same six messages, from MIB/SIB1 to RRCSetupComplete | Same messages, same order, same directions | Same | Frames 822, 823, 827, 828 and 844, UE log lines 124, 125, 127 and 130 |
+| System information the UE must read | MIB and SIB1 | MIB, SIB1 and SIB19 (`ntn-Config-r17`) | Different | Frame 18 (MIB and SIB1), frame 720 (SIB19), Evidence 4 and 5 |
+| Timing between Msg2 (RAR) and Msg3 (RRCSetupRequest) | RAR at SFN 554 slot 10, RRCSetupRequest at SFN 554 slot 19  | RAR at SFN 823, RRCSetupRequest at SFN 827 (about 40 ms), matching `cellSpecificKoffset-r17 = 40` | Different | Packets 908 and 915 (Evidence 8 and 9), `k_offset = 40 ms` in the UE log (Evidence 5) |
+| Number of Msg1 transmissions | One | One | Same | UE log PRACH and frame 822 with `RACH Attempt Number = 0` (Evidence 6 and 7) |
+| Source of the timing advance | RAR carries TA = 0 (packet 490), UE starts with no pre-compensation | UE computes a large TA from SIB19 before the PRACH, RAR only corrects a small residual | Different | UE log `computed timing_advance` (Evidence 5), RAR `Timing Advance = 2` (Evidence 8) |
+| Final RRC state | `RRC_CONNECTED` | `RRC_CONNECTED` | Same | UE log line 127, frame 844 |
 
 Scoring: six rows completed and correct, 6 points; evidence named for every row, 4 points.
 
@@ -663,7 +666,23 @@ Scoring: six rows completed and correct, 6 points; evidence named for every row,
 Answer briefly below your table:
 
 1. Which rows of your table are differences in the RRC/MAC procedure itself, and which are only differences in parameters, timing, or the radio channel? Justify each answer in one sentence.
+
+     - Message sequence (row 1): Identical procedure, the same six messages are exchanged in the same order and direction (frames 822–844).
+
+    - System information (row 2): Parameter/content difference. Lab 6 use SIB19 who uses standard SI broadcast procedures while carrying NTN-specific parameters (common TA, drift, K offset).
+
+    - Msg2 to Msg3 timing (row 3): Timing difference, the ~40 ms gap is the results of cellSpecificKoffset-r17 = 40 rather than a new procedure.
+
+    - Source of the TA (row 4): Parameter difference, the UE pre-compensates using SIB19 before PRACH while RAR still sends a TA command (Timing Advance = 2).
+
+    - Number of Msg1 transmissions (row 5): identical, on lab 5 and 6 the first  attempt succeeded (RACH Attempt Number = 0, frame 822).
+
+    - Final state (row 6): Identical, both end in RRC_CONNECTED.
+  
 2. Both labs end at `RRC_CONNECTED`. Does the state mean the same thing in both? State what it proves and what it does not prove in each case.
+
+    In both labs, RRC_CONNECTED means the UE has completed Random Access, contention resolution, and RRC setup with SRB1 established, while proving neither 5GC Registration nor PDU Session establishment (handled later via NAS with AMF/SMF). In NTN, it additionally shows initial delay/Doppler compensation allowed uplink decoding, but does not guarantee ongoing validity without periodic refresh before expiry (e.g., ntn-UlSyncValidityDuration-r17 = s5 / T430), unlike terrestrial links that rely on routine TA updates without an NTN validity timer.
+
 
 Scoring: correct separation with justification, 3 points; correct explanation of `RRC_CONNECTED`, 2 points.
 
