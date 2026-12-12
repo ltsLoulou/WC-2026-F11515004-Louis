@@ -1,0 +1,1132 @@
+[UTIL]: Setting the config -c file to /home/wireless/flexric-install/etc/flexric/flexric.conf
+[UTIL]: Setting path -p for the shared libraries to /home/wireless/flexric-install/lib/flexric/
+[xAapp]: Initializing ... 
+[xApp]: nearRT-RIC IP Address = 127.0.0.1, PORT = 36422
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libmac_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libgtp_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/librc_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libtc_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libpdcp_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libslice_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/libkpm_sm.so 
+[E2 AGENT]: Opening plugin from path = /home/wireless/flexric-install/lib/flexric/librlc_sm.so 
+[NEAR-RIC]: Loading SM ID = 142 with def = MAC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 148 with def = GTP_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 3 with def = ORAN-E2SM-RC 
+[NEAR-RIC]: Loading SM ID = 146 with def = TC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 144 with def = PDCP_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 145 with def = SLICE_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 2 with def = ORAN-E2SM-KPM 
+[NEAR-RIC]: Loading SM ID = 143 with def = RLC_STATS_V0 
+[xApp]: DB filename = /tmp/xapp_db_1797077810654064 
+ [xApp]: E42 SETUP-REQUEST tx
+[xApp]: E42 SETUP-RESPONSE rx 
+[xApp]: xApp ID = 8 
+Connected E2 nodes = 1
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 1 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 2 
+
+      1 KPM ind_msg latency = 1797076016718852 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 7 [Mb]
+DRB.PdcpSduVolumeUL = 5 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 7381.38 [kbps]
+DRB.UEThpUl = 5115.37 [kbps]
+RRU.PrbTotDl = 3 [%]
+RRU.PrbTotUl = 5 [%]
+
+      2 KPM ind_msg latency = 1797076017718120 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      3 KPM ind_msg latency = 1797076018712717 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      4 KPM ind_msg latency = 1797076019720682 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      5 KPM ind_msg latency = 1797076020712612 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      6 KPM ind_msg latency = 1797076021716588 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      7 KPM ind_msg latency = 1797076022726005 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      8 KPM ind_msg latency = 1797076023710595 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+      9 KPM ind_msg latency = 1797076024714448 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     10 KPM ind_msg latency = 1797076025715283 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     11 KPM ind_msg latency = 1797076026719424 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     12 KPM ind_msg latency = 1797076027715175 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     13 KPM ind_msg latency = 1797076028721130 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.02 [kbps]
+DRB.UEThpUl = 0.43 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 2 [%]
+
+     14 KPM ind_msg latency = 1797076029714904 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     15 KPM ind_msg latency = 1797076030719563 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     16 KPM ind_msg latency = 1797076031712872 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     17 KPM ind_msg latency = 1797076032717645 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     18 KPM ind_msg latency = 1797076033721188 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 2.47 [kbps]
+DRB.UEThpUl = 4.42 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 13 [%]
+
+     19 KPM ind_msg latency = 1797076034717935 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 1844.00 [μs]
+DRB.UEThpDl = 373.88 [kbps]
+DRB.UEThpUl = 8.64 [kbps]
+RRU.PrbTotDl = 10 [%]
+RRU.PrbTotUl = 21 [%]
+
+     20 KPM ind_msg latency = 1797076035720749 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 141595.14 [μs]
+DRB.UEThpDl = 1785.30 [kbps]
+DRB.UEThpUl = 54.32 [kbps]
+RRU.PrbTotDl = 54 [%]
+RRU.PrbTotUl = 32 [%]
+
+     21 KPM ind_msg latency = 1797076036725884 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 154527.58 [μs]
+DRB.UEThpDl = 1914.34 [kbps]
+DRB.UEThpUl = 36.06 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 37 [%]
+
+     22 KPM ind_msg latency = 1797076037720117 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 310406.31 [μs]
+DRB.UEThpDl = 1730.06 [kbps]
+DRB.UEThpUl = 17.34 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 17 [%]
+
+     23 KPM ind_msg latency = 1797076038715253 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 276181.62 [μs]
+DRB.UEThpDl = 2245.16 [kbps]
+DRB.UEThpUl = 23.17 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 25 [%]
+
+     24 KPM ind_msg latency = 1797076039721629 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 598363.68 [μs]
+DRB.UEThpDl = 1590.30 [kbps]
+DRB.UEThpUl = 11.12 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 17 [%]
+
+     25 KPM ind_msg latency = 1797076040719528 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 266347.92 [μs]
+DRB.UEThpDl = 2094.84 [kbps]
+DRB.UEThpUl = 23.02 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 20 [%]
+
+     26 KPM ind_msg latency = 1797076041723506 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 623167.88 [μs]
+DRB.UEThpDl = 2093.93 [kbps]
+DRB.UEThpUl = 19.90 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 22 [%]
+
+     27 KPM ind_msg latency = 1797076042724475 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 413632.84 [μs]
+DRB.UEThpDl = 2119.32 [kbps]
+DRB.UEThpUl = 12.86 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 11 [%]
+
+     28 KPM ind_msg latency = 1797076043719608 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 3 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 711759.20 [μs]
+DRB.UEThpDl = 2172.68 [kbps]
+DRB.UEThpUl = 47.88 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 32 [%]
+
+     29 KPM ind_msg latency = 1797076044714715 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 1613.47 [kbps]
+DRB.UEThpUl = 11.37 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 13 [%]
+
+     30 KPM ind_msg latency = 1797076045725116 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 1193518.76 [μs]
+DRB.UEThpDl = 1497.33 [kbps]
+DRB.UEThpUl = 44.63 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 33 [%]
+
+     31 KPM ind_msg latency = 1797076046722930 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 588933.40 [μs]
+DRB.UEThpDl = 2525.38 [kbps]
+DRB.UEThpUl = 70.66 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 36 [%]
+
+     32 KPM ind_msg latency = 1797076047727892 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 606893.23 [μs]
+DRB.UEThpDl = 2516.10 [kbps]
+DRB.UEThpUl = 77.47 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 26 [%]
+
+     33 KPM ind_msg latency = 1797076048720410 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 460528.35 [μs]
+DRB.UEThpDl = 1756.14 [kbps]
+DRB.UEThpUl = 75.92 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 35 [%]
+
+     34 KPM ind_msg latency = 1797076049717294 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 480563.43 [μs]
+DRB.UEThpDl = 2436.07 [kbps]
+DRB.UEThpUl = 76.85 [kbps]
+RRU.PrbTotDl = 75 [%]
+RRU.PrbTotUl = 31 [%]
+
+     35 KPM ind_msg latency = 1797076050715989 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 1155945.39 [μs]
+DRB.UEThpDl = 1592.67 [kbps]
+DRB.UEThpUl = 71.91 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 53 [%]
+
+     36 KPM ind_msg latency = 1797076051716198 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 693473.68 [μs]
+DRB.UEThpDl = 2350.17 [kbps]
+DRB.UEThpUl = 90.34 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 36 [%]
+
+     37 KPM ind_msg latency = 1797076052722715 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 715986.84 [μs]
+DRB.UEThpDl = 2245.80 [kbps]
+DRB.UEThpUl = 65.53 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 33 [%]
+
+     38 KPM ind_msg latency = 1797076053717546 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 3 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 684901.10 [μs]
+DRB.UEThpDl = 2586.26 [kbps]
+DRB.UEThpUl = 119.14 [kbps]
+RRU.PrbTotDl = 75 [%]
+RRU.PrbTotUl = 45 [%]
+
+     39 KPM ind_msg latency = 1797076054742804 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 878935.65 [μs]
+DRB.UEThpDl = 2494.61 [kbps]
+DRB.UEThpUl = 27.46 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 12 [%]
+
+     40 KPM ind_msg latency = 1797076055722186 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 971492.85 [μs]
+DRB.UEThpDl = 1968.62 [kbps]
+DRB.UEThpUl = 14.26 [kbps]
+RRU.PrbTotDl = 73 [%]
+RRU.PrbTotUl = 19 [%]
+
+     41 KPM ind_msg latency = 1797076056725165 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 989291.23 [μs]
+DRB.UEThpDl = 1886.85 [kbps]
+DRB.UEThpUl = 11.40 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 14 [%]
+
+     42 KPM ind_msg latency = 1797076057719146 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 3 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 772653.40 [μs]
+DRB.UEThpDl = 3124.17 [kbps]
+DRB.UEThpUl = 23.66 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 14 [%]
+
+     43 KPM ind_msg latency = 1797076058729295 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 469690.56 [μs]
+DRB.UEThpDl = 3536.00 [kbps]
+DRB.UEThpUl = 24.88 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 17 [%]
+
+     44 KPM ind_msg latency = 1797076059718734 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 896143.38 [μs]
+DRB.UEThpDl = 3248.31 [kbps]
+DRB.UEThpUl = 22.70 [kbps]
+RRU.PrbTotDl = 74 [%]
+RRU.PrbTotUl = 10 [%]
+
+     45 KPM ind_msg latency = 1797076060722933 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 537863.43 [μs]
+DRB.UEThpDl = 2817.97 [kbps]
+DRB.UEThpUl = 30.10 [kbps]
+RRU.PrbTotDl = 72 [%]
+RRU.PrbTotUl = 20 [%]
+
+     46 KPM ind_msg latency = 1797076061725273 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 616291.91 [μs]
+DRB.UEThpDl = 2722.42 [kbps]
+DRB.UEThpUl = 20.78 [kbps]
+RRU.PrbTotDl = 75 [%]
+RRU.PrbTotUl = 16 [%]
+
+     47 KPM ind_msg latency = 1797076062717553 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 4 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 166725.76 [μs]
+DRB.UEThpDl = 3422.58 [kbps]
+DRB.UEThpUl = 41.10 [kbps]
+RRU.PrbTotDl = 67 [%]
+RRU.PrbTotUl = 14 [%]
+
+     48 KPM ind_msg latency = 1797076063724211 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 447253.80 [μs]
+DRB.UEThpDl = 3152.86 [kbps]
+DRB.UEThpUl = 19.33 [kbps]
+RRU.PrbTotDl = 70 [%]
+RRU.PrbTotUl = 12 [%]
+
+     49 KPM ind_msg latency = 1797076064724249 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 4 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 248639.15 [μs]
+DRB.UEThpDl = 3682.15 [kbps]
+DRB.UEThpUl = 28.29 [kbps]
+RRU.PrbTotDl = 70 [%]
+RRU.PrbTotUl = 16 [%]
+
+     50 KPM ind_msg latency = 1797076065716380 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 2 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 239603.00 [μs]
+DRB.UEThpDl = 3921.49 [kbps]
+DRB.UEThpUl = 19.49 [kbps]
+RRU.PrbTotDl = 67 [%]
+RRU.PrbTotUl = 11 [%]
+
+     51 KPM ind_msg latency = 1797076066711438 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 1 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 1979.76 [kbps]
+DRB.UEThpUl = 3.97 [kbps]
+RRU.PrbTotDl = 51 [%]
+RRU.PrbTotUl = 6 [%]
+
+     52 KPM ind_msg latency = 1797076067719142 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 124.43 [kbps]
+DRB.UEThpUl = 62.54 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 9 [%]
+
+     53 KPM ind_msg latency = 1797076068712951 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     54 KPM ind_msg latency = 1797076069712804 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     55 KPM ind_msg latency = 1797076070711936 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     56 KPM ind_msg latency = 1797076071735003 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     57 KPM ind_msg latency = 1797076072723942 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 0.00 [kbps]
+DRB.UEThpUl = 0.00 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 0 [%]
+
+     58 KPM ind_msg latency = 1797076073712614 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 0.00 [μs]
+DRB.UEThpDl = 1.51 [kbps]
+DRB.UEThpUl = 2.22 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 3 [%]
+
+     59 KPM ind_msg latency = 1797076074716363 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 11123.67 [μs]
+DRB.UEThpDl = 7.14 [kbps]
+DRB.UEThpUl = 119.47 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 15 [%]
+
+     60 KPM ind_msg latency = 1797076075720182 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 8913.17 [μs]
+DRB.UEThpDl = 26.98 [kbps]
+DRB.UEThpUl = 978.99 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 96 [%]
+
+     61 KPM ind_msg latency = 1797076076712986 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 10409.33 [μs]
+DRB.UEThpDl = 31.60 [kbps]
+DRB.UEThpUl = 1104.11 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     62 KPM ind_msg latency = 1797076077720296 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 21724.60 [μs]
+DRB.UEThpDl = 19.07 [kbps]
+DRB.UEThpUl = 1001.10 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     63 KPM ind_msg latency = 1797076078721330 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 0 [Mb]
+DRB.RlcSduDelayDl = 13360.25 [μs]
+DRB.UEThpDl = 13.48 [kbps]
+DRB.UEThpUl = 766.78 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     64 KPM ind_msg latency = 1797076079716604 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 8749.50 [μs]
+DRB.UEThpDl = 26.06 [kbps]
+DRB.UEThpUl = 1312.04 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     65 KPM ind_msg latency = 1797076080716380 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 11529.20 [μs]
+DRB.UEThpDl = 28.82 [kbps]
+DRB.UEThpUl = 1360.43 [kbps]
+RRU.PrbTotDl = 0 [%]
+RRU.PrbTotUl = 99 [%]
+
+     66 KPM ind_msg latency = 1797076081726353 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 9599.29 [μs]
+DRB.UEThpDl = 24.20 [kbps]
+DRB.UEThpUl = 1235.84 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     67 KPM ind_msg latency = 1797076082717577 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 16381.43 [μs]
+DRB.UEThpDl = 27.89 [kbps]
+DRB.UEThpUl = 1026.11 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     68 KPM ind_msg latency = 1797076083718819 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 9493.20 [μs]
+DRB.UEThpDl = 26.50 [kbps]
+DRB.UEThpUl = 1361.94 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     69 KPM ind_msg latency = 1797076084727792 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 10595.53 [μs]
+DRB.UEThpDl = 45.52 [kbps]
+DRB.UEThpUl = 1208.13 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     70 KPM ind_msg latency = 1797076085718690 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 12511.38 [μs]
+DRB.UEThpDl = 39.95 [kbps]
+DRB.UEThpUl = 1305.44 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     71 KPM ind_msg latency = 1797076086729739 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 12164.50 [μs]
+DRB.UEThpDl = 37.19 [kbps]
+DRB.UEThpUl = 1610.76 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     72 KPM ind_msg latency = 1797076087734102 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 13698.00 [μs]
+DRB.UEThpDl = 28.38 [kbps]
+DRB.UEThpUl = 1623.64 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     73 KPM ind_msg latency = 1797076088723663 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 15077.10 [μs]
+DRB.UEThpDl = 43.24 [kbps]
+DRB.UEThpUl = 1521.74 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     74 KPM ind_msg latency = 1797076089713266 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 11366.91 [μs]
+DRB.UEThpDl = 48.41 [kbps]
+DRB.UEThpUl = 1195.01 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     75 KPM ind_msg latency = 1797076090718959 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 7963.36 [μs]
+DRB.UEThpDl = 60.87 [kbps]
+DRB.UEThpUl = 1591.57 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     76 KPM ind_msg latency = 1797076091734151 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 12489.27 [μs]
+DRB.UEThpDl = 50.22 [kbps]
+DRB.UEThpUl = 1896.95 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     77 KPM ind_msg latency = 1797076092733148 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 8081.17 [μs]
+DRB.UEThpDl = 72.98 [kbps]
+DRB.UEThpUl = 2088.70 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     78 KPM ind_msg latency = 1797076093717922 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 3476.33 [μs]
+DRB.UEThpDl = 52.08 [kbps]
+DRB.UEThpUl = 1731.29 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     79 KPM ind_msg latency = 1797076094718186 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 9931.50 [μs]
+DRB.UEThpDl = 35.36 [kbps]
+DRB.UEThpUl = 2271.09 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     80 KPM ind_msg latency = 1797076095727085 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 7367.00 [μs]
+DRB.UEThpDl = 32.58 [kbps]
+DRB.UEThpUl = 2310.36 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     81 KPM ind_msg latency = 1797076096720643 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 10157.80 [μs]
+DRB.UEThpDl = 62.27 [kbps]
+DRB.UEThpUl = 1860.14 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     82 KPM ind_msg latency = 1797076097719766 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 13959.23 [μs]
+DRB.UEThpDl = 93.44 [kbps]
+DRB.UEThpUl = 2487.79 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     83 KPM ind_msg latency = 1797076098712632 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 10825.00 [μs]
+DRB.UEThpDl = 72.98 [kbps]
+DRB.UEThpUl = 2156.54 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     84 KPM ind_msg latency = 1797076099720443 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 9289.44 [μs]
+DRB.UEThpDl = 32.09 [kbps]
+DRB.UEThpUl = 2220.95 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     85 KPM ind_msg latency = 1797076100722880 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 13142.25 [μs]
+DRB.UEThpDl = 29.79 [kbps]
+DRB.UEThpUl = 1886.90 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     86 KPM ind_msg latency = 1797076101730654 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 12108.67 [μs]
+DRB.UEThpDl = 34.43 [kbps]
+DRB.UEThpUl = 2309.85 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     87 KPM ind_msg latency = 1797076102713693 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 11512.20 [μs]
+DRB.UEThpDl = 73.42 [kbps]
+DRB.UEThpUl = 2050.42 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     88 KPM ind_msg latency = 1797076103737515 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 3097.57 [μs]
+DRB.UEThpDl = 88.80 [kbps]
+DRB.UEThpUl = 2309.77 [kbps]
+RRU.PrbTotDl = 2 [%]
+RRU.PrbTotUl = 99 [%]
+
+     89 KPM ind_msg latency = 1797076104728949 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 13096.27 [μs]
+DRB.UEThpDl = 75.74 [kbps]
+DRB.UEThpUl = 1886.87 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     90 KPM ind_msg latency = 1797076105716788 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 11482.29 [μs]
+DRB.UEThpDl = 53.50 [kbps]
+DRB.UEThpUl = 2292.49 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     91 KPM ind_msg latency = 1797076106725417 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 1772.83 [μs]
+DRB.UEThpDl = 29.33 [kbps]
+DRB.UEThpUl = 1986.01 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     92 KPM ind_msg latency = 1797076107743958 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 23789.40 [μs]
+DRB.UEThpDl = 26.52 [kbps]
+DRB.UEThpUl = 1958.42 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 98 [%]
+
+     93 KPM ind_msg latency = 1797076108722446 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 8618.14 [μs]
+DRB.UEThpDl = 29.77 [kbps]
+DRB.UEThpUl = 1941.07 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     94 KPM ind_msg latency = 1797076109735311 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 11719.50 [μs]
+DRB.UEThpDl = 27.01 [kbps]
+DRB.UEThpUl = 1975.71 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     95 KPM ind_msg latency = 1797076110727346 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 23920.80 [μs]
+DRB.UEThpDl = 25.13 [kbps]
+DRB.UEThpUl = 1968.62 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     96 KPM ind_msg latency = 1797076111739104 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 3400.53 [μs]
+DRB.UEThpDl = 59.46 [kbps]
+DRB.UEThpUl = 1777.57 [kbps]
+RRU.PrbTotDl = 1 [%]
+RRU.PrbTotUl = 99 [%]
+
+     97 KPM ind_msg latency = 1797076112718160 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 2 [Mb]
+DRB.RlcSduDelayDl = 13475.07 [μs]
+DRB.UEThpDl = 76.23 [kbps]
+DRB.UEThpUl = 2040.13 [kbps]
+RRU.PrbTotDl = 2 [%]
+RRU.PrbTotUl = 99 [%]
+
+     98 KPM ind_msg latency = 1797076113738224 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 13583.20 [μs]
+DRB.UEThpDl = 75.36 [kbps]
+DRB.UEThpUl = 1886.89 [kbps]
+RRU.PrbTotDl = 2 [%]
+RRU.PrbTotUl = 98 [%]
+
+     99 KPM ind_msg latency = 1797076114728435 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 1868.60 [μs]
+DRB.UEThpDl = 68.74 [kbps]
+DRB.UEThpUl = 1777.55 [kbps]
+RRU.PrbTotDl = 2 [%]
+RRU.PrbTotUl = 99 [%]
+
+    100 KPM ind_msg latency = 1797076115727065 [μs]
+UE ID type = gNB, amf_ue_ngap_id = 2
+ran_ue_id = 1
+DRB.PdcpSduVolumeDL = 0 [Mb]
+DRB.PdcpSduVolumeUL = 1 [Mb]
+DRB.RlcSduDelayDl = 3426.26 [μs]
+DRB.UEThpDl = 66.78 [kbps]
+DRB.UEThpUl = 1941.06 [kbps]
+RRU.PrbTotDl = 2 [%]
+RRU.PrbTotUl = 98 [%]
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 2 RIC_REQ_ID 1 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: Successfully stopped 
+Test xApp run SUCCESSFULLY
