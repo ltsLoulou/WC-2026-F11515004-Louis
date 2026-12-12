@@ -282,25 +282,32 @@ grep -nE 'gNB_ID|mcc =|mnc =|near_ric_ip_addr|sm_dir' ci-scripts/conf_files/gnb.
 Complete the table:
 
 ```text
-gNB_ID (hexadecimal) = ______
-MCC = ______    MNC = ______
-Near-RT RIC IP = ______
-SM library path = ______
+gNB_ID (hexadecimal) = 0xe00
+MCC = 208    MNC = 99
+Near-RT RIC IP = 127.0.0.1
+SM library path = /usr/local/lib/flexric/
 ```
+
+These are the values written in the configuration file. My Core uses PLMN 001/01, so I override the MCC and MNC to 1/1 on the command line when starting the gNB. I also override the SM library path with `--e2_agent.sm_dir /home/wireless/flexric-install/lib/flexric/`, because FlexRIC is installed there on my VM. The `gNB_ID` is not changed.
 
 The gNB ID is hexadecimal, but the RIC and xApp print it in decimal. Convert it
 and include the command and its output in your report:
 
 ```bash
-printf '%d\n' 0xVALUE
+printf '%d\n' 0xe00
 ```
 
 ```text
-gNB_ID in decimal = ______
+gNB_ID in decimal = 3584
 ```
+
+![Read the configured identity](/readMeImages/lab7/ReadConfiguredIdentity.png)
+*Evidence 1 — Configured gNB identity in the gNB configuration file, and 0xe00 converted to 3584*
 
 Briefly answer: how do a hexadecimal gNB ID and a decimal RIC Node ID identify
 the same gNB?
+
+    They are the same number written in two different bases. 0xe00 = 14 x 256 = 3584, so the configuration file shows the gNB ID in hexadecimal and the RIC prints the same value in decimal.
 
 Scoring: completed table, 3 points; conversion command and output, 2 points;
 explanation, 3 points.
@@ -315,13 +322,18 @@ grep -naEi 'E2 NODE|E2 AGENT|E2.?SETUP' lab7-artifacts/gnb.log
 Find and record:
 
 ```text
-E2 Agent initialization: RIC address and port = ______
-Line showing E2 SETUP-REQUEST tx = line ______
-Line showing E2 SETUP RESPONSE rx = line ______
+E2 Agent initialization: RIC address and port = 127.0.0.1, port 36421 (line 103)
+Line showing E2 SETUP-REQUEST tx = line 140
+Line showing E2 SETUP RESPONSE rx = line 141
 ```
+
+![E2 Setup in the gNB log](/readMeImages/lab7/E2SetupGNB.png)
+*Evidence 2 — gNB log: E2 SETUP-REQUEST tx (line 140) and E2 SETUP RESPONSE rx (line 141). The lines from 302 onward come from the later KPM subscription*
 
 Submit one screenshot showing both the `tx` and the `rx` line. Briefly answer:
 from the gNB's point of view, what do `tx` and `rx` mean here?
+
+    tx means transmitted: the E2 Agent in the gNB sent the E2 Setup Request to the Near-RT RIC. rx means received: the gNB got the E2 Setup Response back from the RIC.
 
 Scoring: screenshot, 3 points; three fields, 2 points; explanation, 3 points.
 
@@ -335,28 +347,35 @@ grep -naEi 'E2[ _-]SETUP[ _-]REQUEST|Accepting RAN function' lab7-artifacts/ric.
 Record:
 
 ```text
-RIC E2 SETUP-REQUEST rx = line ______
-PLMN reported by the RIC = ______
-Node ID reported by the RIC = ______
-RAN type reported by the RIC = ______
-One accepted RAN Function = ______
+RIC E2 SETUP-REQUEST rx = line 16
+PLMN reported by the RIC = 1.1 (MCC 001, MNC 01)
+Node ID reported by the RIC = 3584
+RAN type reported by the RIC = ngran_gNB
+One accepted RAN Function = ID 2, ORAN-E2SM-KPM (line 17)
 ```
+
+![E2 Setup in the RIC log](/readMeImages/lab7/E2SetupRIC.png)
+*Evidence 3 — RIC log: E2 SETUP-REQUEST rx from Node ID 3584 (line 16) and the accepted RAN Functions (lines 17 to 24)*
 
 Complete this table:
 
 | E2 Setup event | Which log proves it | What it establishes |
 |---|---|---|
-| gNB transmits E2 Setup Request | | |
-| RIC receives E2 Setup Request | | |
-| RIC accepts advertised RAN Function(s) | | |
-| gNB receives E2 Setup Response | | |
+| gNB transmits E2 Setup Request | `gnb.log`, line 140 | The E2 Agent started and sent its request to the RIC |
+| RIC receives E2 Setup Request | `ric.log`, line 16 | The request reached the RIC, which now knows the gNB identity (PLMN 1.1, Node ID 3584) |
+| RIC accepts advertised RAN Function(s) | `ric.log`, lines 17 to 24 | The RIC accepted 8 RAN Functions, including KPM (ID 2) |
+| gNB receives E2 Setup Response | `gnb.log`, line 141 | The RIC's answer reached the gNB, so E2 Setup is complete on both sides |
 
 Briefly answer:
 
 1. Does the Node ID in the RIC log match the decimal value you computed in
    Step 1? What does that match prove?
+
+    Yes, both are 3584. This proves that the node registered in the RIC is the gNB that I configured with gNB_ID = 0xe00.
 2. Why is the gNB-side `tx` line alone not sufficient to prove that E2 Setup
    completed?
+
+    The tx line only proves that the gNB sent the request. The request could be lost or rejected by the RIC. We also need the RIC log to show that the request was received and accepted, and the rx line in the gNB log to show that the response came back.
 
 Scoring: screenshot, 2 points; five fields, 2 points; completed table, 2 points;
 two explanations, 3 points.
